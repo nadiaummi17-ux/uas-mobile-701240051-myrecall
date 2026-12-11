@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'screens/daftar_mata_kuliah_screen.dart';
 
 class MyRecallApp extends StatelessWidget {
   const MyRecallApp({super.key});
@@ -12,9 +13,7 @@ class MyRecallApp extends StatelessWidget {
         useMaterial3: true,
         colorSchemeSeed: const Color(0xFF3F51B5),
       ),
-      home: const Scaffold(
-        body: Center(child: Text('MyRecall')),
-      ),
+      home: const DaftarMataKuliahScreen(),
     );
   }
 }
