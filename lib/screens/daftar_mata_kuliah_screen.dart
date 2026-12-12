@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../models/mata_kuliah.dart';
 import '../providers/mata_kuliah_provider.dart';
 import 'form_mata_kuliah_screen.dart';
+import 'daftar_materi_screen.dart';
 
 class DaftarMataKuliahScreen extends StatelessWidget {
   const DaftarMataKuliahScreen({super.key});
@@ -80,6 +81,14 @@ class DaftarMataKuliahScreen extends StatelessWidget {
               leading: const Icon(Icons.menu_book),
               title: Text(mk.nama),
               subtitle: mk.dosen == null ? null : Text(mk.dosen!),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => DaftarMateriScreen(mataKuliah: mk),
+                  ),
+                );
+              },
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
