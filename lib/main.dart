@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'app.dart';
-import 'providers/materi_provider.dart';
+import 'providers/hasil_kuis_provider.dart';
 import 'providers/mata_kuliah_provider.dart';
+import 'providers/materi_provider.dart';
+import 'providers/soal_provider.dart';
 import 'services/database_service.dart';
 
 Future<void> main() async {
@@ -13,6 +15,8 @@ Future<void> main() async {
       providers: [
         ChangeNotifierProvider(create: (_) => MataKuliahProvider()..muat()),
         ChangeNotifierProvider(create: (_) => MateriProvider()),
+        ChangeNotifierProvider(create: (_) => SoalProvider()),
+        ChangeNotifierProvider(create: (_) => HasilKuisProvider()),
       ],
       child: const MyRecallApp(),
     ),

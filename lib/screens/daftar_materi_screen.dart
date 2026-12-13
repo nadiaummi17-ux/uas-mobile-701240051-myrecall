@@ -5,6 +5,7 @@ import '../models/materi.dart';
 import '../providers/materi_provider.dart';
 import 'baca_pdf_screen.dart';
 import 'form_materi_screen.dart';
+import 'daftar_soal_screen.dart';
 
 class DaftarMateriScreen extends StatefulWidget {
   final MataKuliah mataKuliah;
@@ -113,9 +114,16 @@ class _DaftarMateriScreenState extends State<DaftarMateriScreen> {
                   ),
                 );
               },
-              trailing: PopupMenuButton<String>(
+                            trailing: PopupMenuButton<String>(
                 onSelected: (aksi) {
-                  if (aksi == 'selesai') {
+                  if (aksi == 'soal') {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => DaftarSoalScreen(materi: m),
+                      ),
+                    );
+                  } else if (aksi == 'selesai') {
                     context.read<MateriProvider>().setSelesai(
                           m.id!,
                           !m.selesai,
@@ -135,6 +143,10 @@ class _DaftarMateriScreenState extends State<DaftarMateriScreen> {
                   }
                 },
                 itemBuilder: (_) => [
+                  const PopupMenuItem(
+                    value: 'soal',
+                    child: Text('Latihan soal'),
+                  ),
                   PopupMenuItem(
                     value: 'selesai',
                     child: Text(
