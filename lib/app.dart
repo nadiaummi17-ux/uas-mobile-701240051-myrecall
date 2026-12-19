@@ -11,7 +11,7 @@ class MyRecallApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
-        colorSchemeSeed: const Color(0xFF3F51B5),
+        colorSchemeSeed: const Color(0xFFFF6D00),
       ),
       home: const DaftarMataKuliahScreen(),
     );
