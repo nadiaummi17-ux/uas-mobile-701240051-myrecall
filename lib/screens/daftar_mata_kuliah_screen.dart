@@ -5,6 +5,8 @@ import '../providers/mata_kuliah_provider.dart';
 import 'form_mata_kuliah_screen.dart';
 import 'daftar_materi_screen.dart';
 import 'daftar_jadwal_screen.dart';
+import 'cari_materi_screen.dart';
+import 'ringkasan_screen.dart';
 
 class DaftarMataKuliahScreen extends StatelessWidget {
   const DaftarMataKuliahScreen({super.key});
@@ -118,22 +120,42 @@ class DaftarMataKuliahScreen extends StatelessWidget {
       );
     }
 
-    return Scaffold(
+        return Scaffold(
       appBar: AppBar(
-  title: const Text('Mata kuliah'),
-  actions: [
-    IconButton(
-      tooltip: 'Jadwal pengingat',
-      icon: const Icon(Icons.notifications),
-      onPressed: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const DaftarJadwalScreen()),
-        );
-      },
-    ),
-  ],
-),
+        title: const Text('Mata kuliah'),
+        actions: [
+          IconButton(
+            tooltip: 'Cari materi',
+            icon: const Icon(Icons.search),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const CariMateriScreen()),
+              );
+            },
+          ),
+          IconButton(
+            tooltip: 'Ringkasan belajar',
+            icon: const Icon(Icons.bar_chart),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const RingkasanScreen()),
+              );
+            },
+          ),
+          IconButton(
+            tooltip: 'Jadwal pengingat',
+            icon: const Icon(Icons.notifications),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const DaftarJadwalScreen()),
+              );
+            },
+          ),
+        ],
+      ),
       body: isi,
       floatingActionButton: FloatingActionButton(
         tooltip: 'Tambah mata kuliah',
