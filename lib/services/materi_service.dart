@@ -1,5 +1,6 @@
 import '../models/materi.dart';
 import 'database_service.dart';
+import '../models/hasil_cari.dart';
 
 class MateriService {
   Future<List<Materi>> perMataKuliah(int mataKuliahId) async {
@@ -51,5 +52,26 @@ class MateriService {
       where: 'id = ?',
       whereArgs: [id],
     );
+  }
+    Future<List<HasilCari>> cari(String kata) async {
+    final db = await DatabaseService.instance.database;
+    final rows = await db.rawQuery(
+      '''
+      SELECT materi.*, mata_kuliah.nama AS nama_mata_kuliah
+      FROM materi
+      JOIN mata_kuliah ON mata_kuliah.id = materi.mata_kuliah_id
+      WHERE materi.judul LIKE ?
+      ORDER BY materi.judul ASC
+      ''',
+      ['%$kata%'],
+    );
+    return rows
+        .map(
+          (r) => HasilCari(
+            materi: Materi.fromMap(r),
+            namaMataKuliah: r['nama_mata_kuliah'] as String,
+          ),
+        )
+        .toList();
   }
 }
